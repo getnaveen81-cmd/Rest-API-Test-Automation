@@ -11,7 +11,7 @@ public class PayLoad {
 	  		+ "    \"accuracy\": 50,\r\n"
 	  		+ "    \"name\": \"Rahul Shetty academy\",\r\n"
 	  		+ "    \"phone_number\": \"(+91) 983 893 3937\",\r\n"
-	  		+ "    \"address\": \"29, side layout, cohen 09\",\r\n"
+	  		+ "    \"address\": \"70 Summer walk, USA\",\r\n"
 	  		+ "    \"types\": [\r\n"
 	  		+ "        \"shoe park\",\r\n"
 	  		+ "        \"shop\"\r\n"
@@ -20,4 +20,12 @@ public class PayLoad {
 	  		+ "    \"language\": \"French-IN\"\r\n"
 	  		+ "}";
   }
+  
+  public static String updatePlace(String placeId,String address) {
+	    return "{\n" +
+	           "\"place_id\":\"" + placeId + "\",\n" +
+	           "\"address\":\""+address+"\",\n" +
+	           "\"key\":\"qaclick123\"\n" +
+	           "}";
+	}
 }
