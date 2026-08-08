@@ -59,4 +59,21 @@ public class PayLoad {
               "}\n" +
               "\n";
     }
+
+    public static String addBook(String isbn, String aisle){
+      String payLoad ="{\n" +
+              "  \"name\": \"Learn Appium Automation with Java\",\n" +
+              "  \"isbn\": \""+isbn+"\",\n" +
+              "  \"aisle\": \""+aisle+"\",\n" +
+              "  \"author\": \"John foe\"\n" +
+              "}";
+      return payLoad;
+    }
+
+    public  static String deleteBook(String id){
+      String payLoad = "{\n" +
+              "  \"ID\": \""+id+"\"\n" +
+              "}";
+      return payLoad;
+    }
 }
