@@ -10,9 +10,13 @@ import static org.hamcrest.Matchers.*;
 import files.PayLoad;
 import org.testng.Assert;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
 public class Basics {
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws IOException {
 		
 		/* given - all input details - query parameters, headers, authorization, body
 		   when - submit the API - HTTP method, resource
@@ -28,7 +32,8 @@ public class Basics {
         RestAssured.baseURI = "https://rahulshettyacademy.com";
         String response = given().log().all().queryParam("key", "qaclick123")
                 .header("Content-Type", "application/json")
-                .body(PayLoad.addPlace())
+                .body(new String(Files
+                        .readAllBytes(Paths.get("C:\\Users\\navee\\eclipse-workspace\\Rest_API_Automation\\resources\\AddPlace.json"))))
                 .when().post("/maps/api/place/add/json")
                 .then().assertThat().statusCode(200).body("scope", equalTo("APP"))
                 .header("Server", "Apache/2.4.52 (Ubuntu)").extract().asString();
